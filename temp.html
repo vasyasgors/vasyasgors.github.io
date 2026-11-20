@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашняя работа</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #edeef0;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 960px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4px;
+            background: #ddd;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: #111;
+            cursor: pointer;
+        }
+
+        video:fullscreen {
+            object-fit: contain;
+        }
+
+        .description {
+            padding: 20px 24px;
+        }
+
+        p {
+            margin: 0 0 14px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        a {
+            color: #2876c7;
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .videos {
+                grid-template-columns: 1fr;
+            }
+
+            .description {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="videos">
+            <video src="video1.mp4" controls playsinline preload="metadata" aria-label="Первое видео"></video>
+            <video src="video2.mp4"  controls playsinline preload="metadata" aria-label="Второе видео"></video>
+        </div>
+
+        <div class="description">
+            <p>Домашняя работа </p>
+			<p> Сделать хоррор игру. Я помню про наш разговор, но стоит сделать именно эту игру, так как в ней много навыков, которые нужно отточить. </p>
+            <a href="Horror Game.unitypackage" download> Horror Game.unitypackage </a>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll("video").forEach(video => {
+            video.addEventListener("click", async () => {
+                if (document.fullscreenElement || video.webkitDisplayingFullscreen)
+                    return;
+
+                try {
+                    if (video.requestFullscreen)
+                        await video.requestFullscreen();
+                    else if (video.webkitEnterFullscreen)
+                        video.webkitEnterFullscreen();
+                } catch (error) {
+                    console.warn("Не удалось открыть полноэкранный режим:", error);
+                }
+
+                try {
+                    await video.play();
+                } catch (error) {
+                    console.warn("Не удалось запустить видео:", error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
