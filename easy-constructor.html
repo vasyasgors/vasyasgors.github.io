@@ -3,95 +3,281 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Easy Constructor</title>
-  <!-- Добавлена ссылка на фавикон -->
+  <title>Unity Easy Constructor</title>
   <link rel="icon" href="unity-easy-constructor/easy-constructor-icone.png" type="image/x-icon" />
   <style>
-   body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #121212; /* темный фон */
-  color: #eee; /* светлый текст */
-  margin: 0;
-  padding: 0;
-}
-.container {
-  max-width: 600px;
-  margin: 80px auto;
-  padding: 24px;
-  background: #1e1e1e; /* темный фон контейнера */
-  box-shadow: 0 8px 20px rgba(0,0,0,0.8);
-  border-radius: 12px;
-  text-align: center;
-}
-h1 {
-  margin-bottom: 12px;
-  font-weight: 700;
-  color: rgb(51, 56, 212); /* цвет заголовка */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-p {
-  font-size: 18px;
-  line-height: 1.6;
-  margin-bottom: 32px;
-  color: #ccc; /* светло-серый текст для параграфа */
-}
-.btn-download {
-  background-color: rgb(211, 78, 71); /* ОРИГИНАЛЬНЫЙ яркий цвет */
-  color: white;
-  padding: 10px 28px; /* меньшая высота */
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 18pt; /* чуть меньше шрифт */
-  border-radius: 8px;
-  transition: background-color 0.3s ease;
-  display: block;
-  margin: 12px auto;
-  box-shadow: 0 3px 8px rgba(51, 56, 212, 0.4); /* слабее тень */
-  width: fit-content;
-}
-.btn-download:hover {
-  background-color: rgb(31, 34, 128); /* ОРИГИНАЛЬНЫЙ ховер */
-  box-shadow: 0 4px 10px rgba(31, 34, 128, 0.5);
-}
-/* Менее насыщенные для старых версий */
-.btn-download.old {
-  background-color: rgb(90, 95, 200); /* бледный для 1.1.7/1.1.8 */
-  box-shadow: 0 2px 6px rgba(90, 95, 200, 0.3);
-}
-.btn-download.old:hover {
-  background-color: rgb(75, 80, 170);
-  box-shadow: 0 3px 8px rgba(75, 80, 170, 0.4);
-}
-img.screenshot {
-  max-width: 100%;
-  border-radius: 8px;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
-}
-footer {
-  margin-top: 48px;
-  font-size: 14px;
-  color: #777;
-}
+    * {
+      box-sizing: border-box;
+    }
 
+    /* Классическая тёмная тема Unity 2017 */
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: #222222;
+      color: #dcdcdc;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+    }
+
+    /* Верхний тулбар Unity 2017 */
+    .unity-toolbar {
+      background: linear-gradient(to bottom, #424242 0%, #313131 100%);
+      border-bottom: 1px solid #191919;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e6e6e6;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .toolbar-tabs {
+      display: flex;
+      gap: 2px;
+    }
+
+    /* Вкладки окон Unity 2017 */
+    .unity-tab {
+      background: #2b2b2b;
+      border: 1px solid #1c1c1c;
+      border-bottom: none;
+      color: #a8a8a8;
+      text-decoration: none;
+      padding: 5px 14px;
+      border-radius: 4px 4px 0 0;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .unity-tab:hover {
+      color: #fff;
+      background: #353535;
+    }
+
+    .unity-tab.active {
+      background: #383838;
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Окно-панель Unity */
+    .unity-window {
+      max-width: 580px;
+      margin: 50px auto;
+      background-color: #383838;
+      border: 1px solid #1a1a1a;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .window-header {
+      background: linear-gradient(to bottom, #484848 0%, #363636 100%);
+      border-bottom: 1px solid #222222;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 12px;
+      color: #e0e0e0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .window-body {
+      padding: 24px 28px;
+      text-align: center;
+    }
+
+    .hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hero-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-text {
+      color: #c8c8c8;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0 auto 24px auto;
+      max-width: 460px;
+    }
+
+    /* Кнопки в стиле Unity 2017 */
+    .buttons-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 340px;
+      margin: 0 auto 22px auto;
+    }
+
+    .unity-btn {
+      display: block;
+      padding: 11px 18px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+      border: 1px solid #1b1b1b;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.4);
+      transition: filter 0.15s;
+    }
+
+    .unity-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .unity-btn:active {
+      filter: brightness(0.95);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-lite {
+      background: linear-gradient(to bottom, #4b8f56 0%, #376e40 100%);
+      color: #ffffff;
+    }
+
+    .btn-pro {
+      background: linear-gradient(to bottom, #4577b8 0%, #31598f 100%);
+      color: #ffffff;
+    }
+
+    .btn-docs {
+      background: linear-gradient(to bottom, #545454 0%, #404040 100%);
+      color: #e6e6e6;
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+
+    /* Спойлер старых версий */
+    .inspector-foldout {
+      margin-top: 20px;
+      border-top: 1px solid #292929;
+      padding-top: 12px;
+      text-align: left;
+    }
+
+    .inspector-foldout summary {
+      cursor: pointer;
+      color: #b5b5b5;
+      font-weight: 600;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .inspector-foldout summary:hover {
+      color: #ffffff;
+    }
+
+    .old-list {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .old-btn {
+      background: linear-gradient(to bottom, #4c4c4c 0%, #3a3a3a 100%);
+      border: 1px solid #202020;
+      color: #cccccc;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 3px;
+      font-size: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .old-btn:hover {
+      color: #ffffff;
+      background: #525252;
+    }
+
+    .window-footer {
+      background: #2e2e2e;
+      border-top: 1px solid #222222;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 11px;
+      color: #888888;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>
-      <img src="unity-easy-constructor/easy-constructor-icone.png" alt="Иконка" class="icon-header" height=45px/>
-      Unity Easy Constructor 
-    </h1>
-    <!-- <img src="battery-tray/battery-tray-screenshot.jpg" alt="Скриншот" class="screenshot" /> -->
-    <p> Unity Easy Constructor  - Это удобный и интуитивно понятный конструктор для быстрой разработки проектов и прототипов.</p>
-    <a href="unity-easy-constructor/EasyConstructorLite_2.0.4.unitypackage" download class="btn-download">Скачать 2.0.4</a>
-    <a href="unity-easy-constructor/EasyConstructorLite_2.0.2.unitypackage" download class="btn-download old">Скачать 2.0.2</a>
-    <!-- <a href="unity-easy-constructor/Обновление с 1 до 2 версии.rar" download class="btn-download">Архив для обновления</a> -->
-    <a href="unity-easy-constructor/EasyConstructorLite_1.1.7.unitypackage" download class="btn-download old">Скачать 1.1.7</a>
-    <footer>© 2025 Горелкин Василий. Все права защищены.</footer>
+
+  <div class="unity-toolbar">
+    <a href="easy-constructor.html" class="toolbar-brand">
+      <img src="unity-easy-constructor/easy-constructor-icone.png" alt="Icon" height="20" />
+      Unity Easy Constructor
+    </a>
+    <div class="toolbar-tabs">
+      <a href="easy-constructor.html" class="unity-tab active">Скачать</a>
+      <a href="easy-constructor-help.html" class="unity-tab">Справка</a>
+    </div>
   </div>
+
+  <div class="unity-window">
+    <div class="window-header">
+      <img src="unity-easy-constructor/easy-constructor-icone.png" alt="Icon" height="16" />
+      <span>Easy Constructor — Учебный пакет для Unity</span>
+    </div>
+
+    <div class="window-body">
+      <div class="hero-header">
+        <img src="unity-easy-constructor/easy-constructor-icone.png" alt="Иконка" height="42" />
+        <h1>Unity Constructor</h1>
+      </div>
+
+      <p class="hero-text">
+        Учебный визуальный конструктор для быстрой сборки игр и прототипов в Unity без написания кода.
+      </p>
+
+      <div class="buttons-stack">
+        <a href="unity-easy-constructor/Easy Constructor Lite.unitypackage" download class="unity-btn btn-lite">
+          Скачать Lite
+        </a>
+        <a href="unity-easy-constructor//Easy Constructor Pro.unitypackage" download class="unity-btn btn-pro">
+          Скачать Pro
+        </a>
+        <a href="easy-constructor-help.html" class="unity-btn btn-docs">
+          Открыть справку по блокам и действиям
+        </a>
+      </div>
+
+      <details class="inspector-foldout">
+        <summary>Предыдущие версии (Lite)</summary>
+        <div class="old-list">
+          <a href="unity-easy-constructor/Easy Constructor Lite.unitypackage" download class="old-btn">Скачать</a>
+          <a href="unity-easy-constructor/Easy Constructor Pro.unitypackage" download class="old-btn">Скачать</a>
+        </div>
+      </details>
+    </div>
+
+    <div class="window-footer">
+      © 2025 Горелкин Василий. Все права защищены.
+    </div>
+  </div>
+
 </body>
 </html>

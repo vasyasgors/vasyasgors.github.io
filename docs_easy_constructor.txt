@@ -1,0 +1,1406 @@
+================================================================================
+HTML + JS СПРАВКА ДЛЯ UNITY EASY CONSTRUCTOR
+(Компактный режим: Выбор типа -> Выбор категории -> Выбор блока -> Крупная карточка)
+================================================================================
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Справка — Unity Easy Constructor</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Дополнительные стили для пошагового просмотра и крупной карточки */
+    .step-badge {
+      display: inline-block;
+      background: #2b2b2b;
+      border: 1px solid #1f1f1f;
+      color: #a8c7fa;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .items-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #242424;
+    }
+
+    .item-select-btn {
+      background: #2e2e2e;
+      border: 1px solid #1f1f1f;
+      border-left: 4px solid #555555;
+      border-radius: 3px;
+      padding: 10px 12px;
+      color: #e0e0e0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.1s;
+    }
+
+    .item-select-btn:hover {
+      background: #3d3d3d;
+      color: #ffffff;
+    }
+
+    .item-select-btn.active {
+      background: #2c5d8f;
+      border-color: #1a3a5c;
+      color: #ffffff;
+    }
+
+    .item-select-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .item-select-sub {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: #9ab8e0;
+    }
+
+    .item-select-btn.active .item-select-sub {
+      color: #d6e8ff;
+    }
+
+    /* Крупная карточка выбранного элемента */
+    .detail-card {
+      background-color: #2b2b2b;
+      border: 1px solid #1c1c1c;
+      border-left: 8px solid #559655;
+      border-radius: 4px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .detail-card.is-action-card {
+      border-left-color: #4b89cc;
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #3a3a3a;
+    }
+
+    .detail-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 6px 0;
+    }
+
+    .detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-cat-badge {
+      font-size: 12px;
+      font-weight: 600;
+      background: #3a3a3a;
+      color: #dddddd;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+
+    .detail-desc {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #f0f0f0;
+      margin: 0 0 18px 0;
+    }
+
+    .detail-example-box {
+      background: #222222;
+      border: 1px solid #181818;
+      border-left: 4px solid #8ce098;
+      border-radius: 4px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #dceaff;
+    }
+
+    .detail-example-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #8ce098;
+      margin-bottom: 6px;
+    }
+
+    .detail-duration-note {
+      margin-top: 14px;
+      background: #263547;
+      border: 1px solid #354c66;
+      color: #b5d8ff;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 16px;
+      color: #999999;
+      background: #2e2e2e;
+      border-radius: 4px;
+      border: 1px dashed #444444;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхний тулбар Unity -->
+  <header class="unity-toolbar">
+    <a href="index.html" class="toolbar-brand">
+      <span>Unity Easy Constructor</span>
+    </a>
+    <nav class="toolbar-tabs">
+      <a href="index.html" class="unity-tab">Скачать</a>
+      <a href="docs.html" class="unity-tab active">Справка</a>
+    </nav>
+  </header>
+
+  <!-- Краткая схема работы -->
+  <section class="visual-flow">
+    <div class="flow-box">
+      <div class="flow-step">
+        <span class="mock-unity-btn">+ Add Constructor Block</span>
+        <span class="flow-text"><b>1.</b> Выбери <b>Компонент</b> на объекте</span>
+      </div>
+      <div class="flow-step">
+        <span class="mock-event-pill">On Enter / On Click</span>
+        <span class="flow-text"><b>2.</b> Найди зелёное <b>Событие</b></span>
+      </div>
+      <div class="flow-step">
+        <span class="mock-plus-btn">✚</span>
+        <span class="flow-text"><b>3.</b> Нажми плюс и добавь <b>Действие</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Основная рабочая область -->
+  <main class="main-layout">
+
+    <!-- Левая колонка: Категории -->
+    <aside class="unity-panel sidebar-sticky">
+      <div class="panel-header" id="sidebarHeader">Разделы компонентов</div>
+      <div class="panel-body">
+        <div class="cat-list" id="categoryList"></div>
+      </div>
+    </aside>
+
+    <!-- Правая колонка: Выбор и крупная карточка -->
+    <section class="unity-panel">
+      <div class="panel-header">Inspector — Справочник конструктора</div>
+      <div class="panel-body">
+
+        <!-- Шаг 1: Компоненты или Действия -->
+        <div class="step-badge">Шаг 1. Что ты хочешь изучить?</div>
+        <div class="big-switch">
+          <button type="button" class="switch-btn active-comp" id="btnTypeComponent">
+            <span class="switch-title">🟩 Компоненты (Блоки)</span>
+            <span class="switch-desc">Добавляются кнопкой «+ Add Constructor Block»</span>
+          </button>
+          <button type="button" class="switch-btn" id="btnTypeAction">
+            <span class="switch-title">🟦 Действия в событиях</span>
+            <span class="switch-desc">Добавляются кнопкой «✚» внутри события</span>
+          </button>
+        </div>
+
+        <!-- Фильтр версии -->
+        <div class="ver-filter-row">
+          <span style="font-size: 13px; color: #bbbbbb; font-weight: 600;">Версия пакета:</span>
+          <button type="button" class="ver-btn active" data-ver="all">Все</button>
+          <button type="button" class="ver-btn" data-ver="Lite">Только Lite</button>
+          <button type="button" class="ver-btn" data-ver="Pro">Только Pro</button>
+        </div>
+
+        <!-- Шаг 2: Выбор конкретного пункта -->
+        <div class="step-badge" id="step2Title">Шаг 2. Выбери компонент из списка:</div>
+        <div class="items-picker-grid" id="itemsGrid"></div>
+
+        <!-- Шаг 3: Крупная справка с примером -->
+        <div id="detailContainer"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="window-footer">
+    © 2025 Горелкин Василий. Все права защищены.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // КАТЕГОРИИ КОМПОНЕНТОВ (1 в 1 как в BuildMenu() в Unity)
+    // =========================================================================
+    const COMPONENT_CATEGORIES = [
+      { id: "Триггеры", name: "Триггеры", color: "rgb(242, 140, 38)" },
+      { id: "Ввод", name: "Ввод", color: "rgb(242, 191, 51)" },
+      { id: "Движение", name: "Движение", color: "rgb(51, 166, 242)" },
+      { id: "Персонаж", name: "Персонаж", color: "rgb(242, 89, 115)" },
+      { id: "Бот", name: "Бот", color: "rgb(153, 102, 242)" },
+      { id: "Жизни", name: "Жизни", color: "rgb(64, 204, 115)" },
+      { id: "Время", name: "Время", color: "rgb(51, 204, 191)" },
+      { id: "Числа", name: "Числа", color: "rgb(115, 166, 242)" },
+      { id: "Уровни", name: "Уровни", color: "rgb(217, 128, 217)" },
+      { id: "Спавн", name: "Спавн", color: "rgb(102, 217, 153)" },
+      { id: "Активаторы", name: "Активаторы", color: "rgb(242, 115, 64)" },
+      { id: "События и логика", name: "События и логика", color: "rgb(166, 166, 179)" }
+    ];
+
+    // =========================================================================
+    // КАТЕГОРИИ ДЕЙСТВИЙ (как в меню при нажатии ✚)
+    // =========================================================================
+    const ACTION_CATEGORIES = [
+      { id: "Instances", name: "Объекты (Instances)", color: "#4b89cc" },
+      { id: "Locomotion", name: "Плавное движение (Locomotion)", color: "#38a3a5" },
+      { id: "Transform", name: "Телепортация и размер (Transform)", color: "#577590" },
+      { id: "Rigidbody", name: "Физика и толчки (Rigidbody)", color: "#f3722c" },
+      { id: "Audio", name: "Звуки (Audio)", color: "#90be6d" },
+      { id: "Rendering", name: "Цвета и материалы (Rendering)", color: "#f9c74f" },
+      { id: "Animator", name: "Анимации (Animator)", color: "#f94144" },
+      { id: "Number", name: "Очки и монеты (Number)", color: "#577590" },
+      { id: "Destructible", name: "Жизни и урон (Destructible)", color: "#43aa8b" },
+      { id: "Timer", name: "Таймер (Timer)", color: "#4d908e" },
+      { id: "Scenes", name: "Сцены и выход (Scenes)", color: "#9b5de5" },
+      { id: "Time", name: "Пауза и время (Time)", color: "#f15bb5" },
+      { id: "Mouse", name: "Курсор мыши (Mouse)", color: "#00bbf9" },
+      { id: "Level", name: "Прогресс уровней (Level)", color: "#fee440" },
+      { id: "Save", name: "Сохранения (Save)", color: "#adb5bd" },
+      { id: "Debug", name: "Отладка (Debug)", color: "#8d99ae" }
+    ];
+
+    // =========================================================================
+    // БАЗА ДАННЫХ: КОМПОНЕНТЫ (45 штук — строго по BuildMenu())
+    // =========================================================================
+    const COMPONENTS = [
+      // 1. Триггеры
+      {
+        category: "Триггеры",
+        title: "Триггер",
+        codeName: "Trigger",
+        version: "Lite",
+        desc: "Невидимая зона. Срабатывает один раз, когда объект с нужным тегом входит в неё (On Enter) или выходит из неё (On Exit). У объекта должен быть Collider с галочкой Is Trigger.",
+        example: "Игрок с тегом Player зашёл в невидимую зону перед дверью (On Enter) → сработало действие, и дверь открылась."
+      },
+      {
+        category: "Триггеры",
+        title: "Триггер удержания",
+        codeName: "StayTrigger",
+        version: "Lite",
+        desc: "Срабатывает постоянно каждый кадр (On Stay), пока объект с нужным тегом находится внутри зоны.",
+        example: "Пока герой стоит на волшебной плите (On Stay) → платформа плавно поднимается вверх."
+      },
+      {
+        category: "Триггеры",
+        title: "Триггер клавиши",
+        codeName: "KeyTrigger",
+        version: "Lite",
+        desc: "Срабатывает, если объект с нужным тегом находится внутри зоны и игрок нажимает выбранную клавишу (Key).",
+        example: "Игрок подошёл к сундуку вплотную и нажал клавишу E → сундук открылся и появились монеты."
+      },
+      {
+        category: "Триггеры",
+        title: "Триггер мыши",
+        codeName: "MouseTrigger",
+        version: "Lite",
+        desc: "Срабатывает при наведении курсора (Enter/Exit) или клике левой кнопкой мыши (Down/Up) по объекту в игре на заданной дистанции.",
+        example: "Кликнул мышкой по рычагу на стене → включился свет в комнате."
+      },
+
+      // 2. Ввод
+      {
+        category: "Ввод",
+        title: "Обработчик клавиатуры",
+        codeName: "KeyboardHandler",
+        version: "Pro",
+        desc: "Следит за нажатием (Down), удержанием (Pressed) или отпусканием (Up) любой кнопки клавиатуры в любом месте игры.",
+        example: "Нажал клавишу R в любой момент игры → уровень перезапустился с начала."
+      },
+      {
+        category: "Ввод",
+        title: "Обработчик мыши",
+        codeName: "MouseHandler",
+        version: "Pro",
+        desc: "Следит за левой, правой или средней кнопкой мыши в любом месте экрана.",
+        example: "Нажал левую кнопку мыши → персонаж выстрелил снарядом."
+      },
+      {
+        category: "Ввод",
+        title: "Следование за курсором",
+        codeName: "CursorFollower",
+        version: "Pro",
+        desc: "Перемещает объект по экрану прямо за стрелкой мыши на заданном расстоянии от камеры (можно выбрать оси X, Y, Z).",
+        example: "Платформа в игре Арканоид или прицел летает по экрану за мышкой."
+      },
+      {
+        category: "Ввод",
+        title: "Следование по лучу курсора",
+        codeName: "CursorRayFollower",
+        version: "Pro",
+        desc: "Пускает луч из камеры через курсор и ставит объект ровно в точку, куда мышка указывает на земле или стене.",
+        example: "Зелёный кружок-подсветка бегает по полу там, куда ты наводишь мышку, чтобы поставить башню."
+      },
+
+      // 3. Движение
+      {
+        category: "Движение",
+        title: "Двигатель",
+        codeName: "Mover",
+        version: "Lite",
+        desc: "Постоянно двигает объект в заданном направлении со скоростью Speed (в локальных или мировых координатах).",
+        example: "Выпущенная пуля летит прямо вперёд, или облака медленно плывут по небу."
+      },
+      {
+        category: "Движение",
+        title: "Движение по точкам",
+        codeName: "MoverByPoints",
+        version: "Lite",
+        desc: "Перемещает объект от одной точки к другой. Умеет ходить по кругу (Loop) или туда-обратно (PingPong).",
+        example: "Движущаяся платформа ездит между двумя берегами, чтобы игрок мог перепрыгнуть пропасть."
+      },
+      {
+        category: "Движение",
+        title: "Вращатель",
+        codeName: "Rotator",
+        version: "Lite",
+        desc: "Постоянно крутит объект вокруг выбранных осей X, Y, Z с заданной скоростью.",
+        example: "Золотая монетка красиво крутится в воздухе, или вращаются лопасти ветряной мельницы."
+      },
+      {
+        category: "Движение",
+        title: "Поворот к цели",
+        codeName: "LookAtTarget",
+        version: "Lite",
+        desc: "Объект всегда поворачивается лицом к выбранной цели (Target). Можно найти цель автоматически по тегу при старте.",
+        example: "Башня-турель всегда следит за игроком и поворачивает дуло в его сторону."
+      },
+
+      // 4. Персонаж
+      {
+        category: "Персонаж",
+        title: "Управление с клавиатуры",
+        codeName: "KeyboardCharacterControl",
+        version: "Pro",
+        desc: "Связывает клавиши WASD, Пробел и Shift с компонентами ходьбы, бега и прыжка персонажа.",
+        example: "Главный пульт управления игроком: нажимаешь W, A, S, D — герой идёт, Shift — бежит, Пробел — прыгает."
+      },
+      {
+        category: "Персонаж",
+        title: "Поворот мышью",
+        codeName: "MouseCharacterRotator",
+        version: "Pro",
+        desc: "Поворачивает персонажа влево и вправо при движении мышки по горизонтали.",
+        example: "Двигаешь мышку в сторону — герой поворачивается в ту же сторону."
+      },
+      {
+        category: "Персонаж",
+        title: "Камера от первого лица",
+        codeName: "FirstPersonCamera",
+        version: "Pro",
+        desc: "Позволяет осматриваться мышкой вверх-вниз и влево-вправо как в играх от 1-го лица. Вешается на камеру внутри персонажа.",
+        example: "Игрок смотрит глазами героя и может осмотреть потолок и пол вокруг себя."
+      },
+      {
+        category: "Персонаж",
+        title: "Ходьба персонажа",
+        codeName: "CharacterWalk",
+        version: "Pro",
+        desc: "Базовая ходьба для компонента CharacterController с заданной скоростью Walk Speed.",
+        example: "Настраиваем скорость обычного шага персонажа (например, 4)."
+      },
+      {
+        category: "Персонаж",
+        title: "Бег персонажа",
+        codeName: "CharacterSprint",
+        version: "Pro",
+        desc: "Добавляет ускорение (Sprint Speed) к обычной ходьбе персонажа. Требует компонент «Ходьба персонажа».",
+        example: "Зажал Shift — персонаж побежал быстрее и смог убежать от монстра."
+      },
+      {
+        category: "Персонаж",
+        title: "Прыжок персонажа",
+        codeName: "CharacterJump",
+        version: "Pro",
+        desc: "Позволяет персонажу подпрыгивать на заданную высоту (Jump Height), когда он стоит на земле. Требует «Гравитация персонажа».",
+        example: "Нажал Пробел → герой подпрыгнул на 2 метра и запрыгнул на ящик."
+      },
+      {
+        category: "Персонаж",
+        title: "Гравитация персонажа",
+        codeName: "CharacterGravity",
+        version: "Pro",
+        desc: "Притягивает персонажа вниз к земле (Gravity), чтобы он не зависал в воздухе. Обязателен для CharacterController.",
+        example: "Когда герой сходит с уступа или прыгает, гравитация плавно возвращает его на землю."
+      },
+      {
+        category: "Персонаж",
+        title: "Анимация персонажа",
+        codeName: "CharacterAnimation",
+        version: "Pro",
+        desc: "Автоматически переключает параметры Walk и Sprint в Animator, когда персонаж идёт или бежит.",
+        example: "Герой начинает перебирать ногами при ходьбе и останавливается, когда клавиши отпущены."
+      },
+
+      // 5. Бот
+      {
+        category: "Бот",
+        title: "Преследователь NavMesh",
+        codeName: "NavMeshFollower",
+        version: "Lite",
+        desc: "Умный бот на основе NavMeshAgent: патрулирует по точкам (по кругу или случайно), а когда замечает цель в радиусе обзора — бежит за ней.",
+        example: "Охранник ходит по коридору, но как только увидит игрока — начинает погоню и вызывает событие On See."
+      },
+
+      // 6. Жизни
+      {
+        category: "Жизни",
+        title: "Разрушаемый объект",
+        codeName: "Destructible",
+        version: "Lite",
+        desc: "Даёт объекту запас здоровья (Hit Points). Когда здоровье падает до 0, срабатывает событие смерти (On Die).",
+        example: "У игрока 100 HP. Когда HP становится равно 0 (On Die) → загружается экран поражения."
+      },
+      {
+        category: "Жизни",
+        title: "Триггер урона",
+        codeName: "DamageTrigger",
+        version: "Lite",
+        desc: "Мгновенно отнимает указанное количество жизней у объекта с компонентом «Разрушаемый объект» при касании.",
+        example: "Игрок наступил на острые шипы или в него попала пуля → сразу отнялось 25 HP."
+      },
+      {
+        category: "Жизни",
+        title: "Зона урона",
+        codeName: "DamageZone",
+        version: "Lite",
+        desc: "Периодически (раз в Damage Rate секунд) отнимает здоровье, пока объект находится внутри зоны.",
+        example: "Озеро с горячей лавой или ядовитый туман, который отнимает по 10 HP каждую секунду."
+      },
+      {
+        category: "Жизни",
+        title: "Триггер лечения",
+        codeName: "HealTrigger",
+        version: "Lite",
+        desc: "Мгновенно восстанавливает жизни объекту с «Разрушаемый объект» при касании и запускает событие On Heal.",
+        example: "Подобрал зелёную аптечку → восстановилось +30 HP, а сама аптечка исчезла."
+      },
+      {
+        category: "Жизни",
+        title: "Зона лечения",
+        codeName: "HealZone",
+        version: "Lite",
+        desc: "Периодически восстанавливает жизни (раз в Heal Rate секунд), пока объект стоит внутри зоны.",
+        example: "Волшебный целебный фонтан или база восстановления здоровья."
+      },
+      {
+        category: "Жизни",
+        title: "Шкала здоровья",
+        codeName: "UIHealthSlider",
+        version: "Lite",
+        desc: "Показывает уровень здоровья в виде полоски UI Image (с типом Image Type = Filled).",
+        example: "Красная полоска жизней в углу экрана уменьшается, когда героя ранят."
+      },
+      {
+        category: "Жизни",
+        title: "Текст здоровья",
+        codeName: "UIHealthText",
+        version: "Lite",
+        desc: "Выводит текущее число жизней в текстовое поле UI Text на экране.",
+        example: "Надпись «100» на экране меняется на «75» после попадания врага."
+      },
+
+      // 7. Время
+      {
+        category: "Время",
+        title: "Таймер",
+        codeName: "Timer",
+        version: "Lite",
+        desc: "Отсчитывает заданное время (Interval) и запускает событие Tick. Может сработать один раз или повторяться много раз (Repetitions).",
+        example: "Установили Interval = 3 и Repetitions = 1: через 3 секунды после старта бомба взорвалась."
+      },
+      {
+        category: "Время",
+        title: "Шкала таймера",
+        codeName: "UITimerSlider",
+        version: "Lite",
+        desc: "Отображает оставшееся время выбранного Таймера в виде уменьшающейся полоски UI Image (Filled).",
+        example: "Полоска времени вверху экрана показывает, сколько секунд осталось до конца раунда."
+      },
+      {
+        category: "Время",
+        title: "Текст таймера",
+        codeName: "UITimerText",
+        version: "Lite",
+        desc: "Выводит оставшиеся секунды Таймера в текстовое поле UI Text (можно добавить префикс, например «Время: »).",
+        example: "Надпись на экране: «Осталось: 25»."
+      },
+
+      // 8. Числа
+      {
+        category: "Числа",
+        title: "Число",
+        codeName: "Number",
+        version: "Pro",
+        desc: "Хранит и меняет числовое значение (Value) в границах от Min до Max. Умеет автоматически сохраняться (Savable) и запускать события On Min / On Max.",
+        example: "Счётчик собранных монет или очков, который сохраняется даже после закрытия игры."
+      },
+      {
+        category: "Числа",
+        title: "Сравнение чисел",
+        codeName: "ComparisonNumber",
+        version: "Pro",
+        desc: "Сравнивает два разных компонента «Число» (например, равно, больше, меньше) и запускает действие, если условие выполнено.",
+        example: "Сравниваем очки Синей команды и Красной команды, чтобы определить победителя."
+      },
+      {
+        category: "Числа",
+        title: "Шкала числа",
+        codeName: "NumberSlider",
+        version: "Pro",
+        desc: "Отображает значение компонента «Число» относительно его максимума в виде полоски UI Image (Filled).",
+        example: "Полоска энергии или шкала прогресса сбора звёзд на уровне."
+      },
+      {
+        category: "Числа",
+        title: "Текст числа",
+        codeName: "NumberText",
+        version: "Pro",
+        desc: "Показывает значение компонента «Число» в текстовом поле UI Text (с поддержкой префикса и постфикса).",
+        example: "Надпись на экране: «Монеты: 12 шт.»."
+      },
+
+      // 9. Уровни
+      {
+        category: "Уровни",
+        title: "Кнопка уровня",
+        codeName: "LevelButton",
+        version: "Pro",
+        desc: "Автоматически включает или блокирует кнопку UI Button в меню в зависимости от того, открыл ли игрок этот номер уровня.",
+        example: "Кнопка «Уровень 2» закрыта замком (не нажимается), пока игрок не пройдёт 1-й уровень."
+      },
+
+      // 10. Спавн
+      {
+        category: "Спавн",
+        title: "Спавнер",
+        codeName: "Spawner",
+        version: "Lite",
+        desc: "Автоматически создаёт копии префаба в выбранной точке (Spawn Point) каждые Spawn Interval секунд.",
+        example: "Пушка на стене каждые 2 секунды выпускает новый огненный шар."
+      },
+      {
+        category: "Спавн",
+        title: "Спавнер в области",
+        codeName: "SpawnerByArea",
+        version: "Pro",
+        desc: "Создаёт объекты в случайных координатах внутри выбранной зоны «Область» (Area) при старте, по таймеру или по вызову.",
+        example: "На лесной поляне в случайных местах каждые 5 секунд появляются грибы или враги."
+      },
+      {
+        category: "Спавн",
+        title: "Область",
+        codeName: "Area",
+        version: "Pro",
+        desc: "Задаёт объёмную коробку-зону в пространстве (на базе BoxCollider), внутри которой можно спавнить объекты или телепортировать их.",
+        example: "Выделяем границу поляны для «Спавнера в области» или для случайного появления бонусов."
+      },
+
+      // 11. Активаторы
+      {
+        category: "Активаторы",
+        title: "Активатор по дистанции",
+        codeName: "DistanceActivator",
+        version: "Pro",
+        desc: "Включает или выключает выбранные объекты, когда цель (например, игрок) подходит ближе заданного расстояния.",
+        example: "Когда герой подошёл к факелу на 5 метров → загорелся огонь и появилась подсказка «Нажми E»."
+      },
+      {
+        category: "Активаторы",
+        title: "Активатор по лучу",
+        codeName: "RaycasterActivator",
+        version: "Pro",
+        desc: "Пускает невидимый луч в заданном направлении на определённую длину. Если луч во что-то упёрся — включает или выключает объекты.",
+        example: "Лазерный датчик в коридоре: если игрок пересёк луч — включается сирена."
+      },
+      {
+        category: "Активаторы",
+        title: "Линейный активатор по лучу",
+        codeName: "LineRaycasterActivator",
+        version: "Pro",
+        desc: "Проверяет прямую линию видимости между двумя объектами (Source и Target). Если между ними появилась преграда — срабатывает активация.",
+        example: "Камера наблюдения проверяет, не закрыл ли ящик проход между двумя датчиками."
+      },
+
+      // 12. События и логика
+      {
+        category: "События и логика",
+        title: "При старте",
+        codeName: "StartHandler",
+        version: "Lite",
+        desc: "Запускает список действий (On Start) сразу в самый первый момент запуска сцены.",
+        example: "При старте уровня сразу включается фоновая музыка и прячется курсор мыши."
+      },
+      {
+        category: "События и логика",
+        title: "Кнопка UI",
+        codeName: "UIButton",
+        version: "Lite",
+        desc: "Запускает события (On Click) при нажатии на кнопку интерфейса Unity UI Button.",
+        example: "Нажал кнопку «Играть» в главном меню → загрузилась сцена «Level_1»."
+      },
+      {
+        category: "События и логика",
+        title: "Менеджер игры",
+        codeName: "GameManager",
+        version: "Pro",
+        desc: "Главный объект-хранитель (Singleton), который не удаляется при переходе между сценами.",
+        example: "Вешается на пустой объект со счётчиками, чтобы общие данные не пропадали при смене уровня."
+      }
+    ];
+
+    // =========================================================================
+    // БАЗА ДАННЫХ: ДЕЙСТВИЯ (41 штука — из всех папок Actions/)
+    // =========================================================================
+    const ACTIONS = [
+      // Instances
+      {
+        category: "Instances",
+        title: "Создать объект",
+        path: "Instances / Create",
+        version: "Lite",
+        isDuration: false,
+        desc: "Создаёт на сцене новый объект из префаба (Prefab) в точке Position. Можно указать количество (Amount).",
+        example: "Нажал клавишу Пробел → перед дулом пушки создался префаб снаряда."
+      },
+      {
+        category: "Instances",
+        title: "Удалить объект",
+        path: "Instances / Destroy",
+        version: "Lite",
+        isDuration: false,
+        desc: "Удаляет со сцены выбранный объект (Game Object). Можно указать задержку (Delay) в секундах перед удалением.",
+        example: "Нажал на рычаг → каменная стена-преграда удалилась со сцены."
+      },
+      {
+        category: "Instances",
+        title: "Удалить себя",
+        path: "Instances / Destroy Self",
+        version: "Lite",
+        isDuration: false,
+        desc: "Удаляет со сцены сам объект, на котором сработало событие (с опциональной задержкой Delay).",
+        example: "Игрок коснулся монетки → монетка прибавила очко и удалила сама себя."
+      },
+      {
+        category: "Instances",
+        title: "Включить / выключить объект",
+        path: "Instances / Set Object Active",
+        version: "Lite",
+        isDuration: false,
+        desc: "Делает выбранный объект активным (On), выключает его (Off) или переключает состояние наоборот (Toggle).",
+        example: "Подобрал золотой ключ → включился скрытый мост через пропасть."
+      },
+      {
+        category: "Instances",
+        title: "Включить / выключить компонент",
+        path: "Instances / Set Component Active",
+        version: "Lite",
+        isDuration: false,
+        desc: "Включает или отключает отдельный блок/компонент на выбранном объекте (например, Двигатель, Вращатель или Коллайдер).",
+        example: "Нажал кнопку на стене → включился компонент Mover у лифта, и лифт поехал."
+      },
+      {
+        category: "Instances",
+        title: "Вызвать метод своего скрипта",
+        path: "Instances / Use Script",
+        version: "Lite",
+        isDuration: false,
+        desc: "Позволяет вызвать свой метод из C#-скрипта на объекте (метод в скрипте должен начинаться со слова Action, например ActionOpen).",
+        example: "Сработал триггер → вызвался твой собственный C#-метод ActionSuperAttack()."
+      },
+
+      // Locomotion
+      {
+        category: "Locomotion",
+        title: "Плавно переместить в точку",
+        path: "Locomotion / Move To [Duration]",
+        version: "Lite",
+        isDuration: true,
+        desc: "Плавно двигает выбранный объект в заданные координаты (Target Position) за указанное время (Duration секунд).",
+        example: "Дверь плавно уезжает вверх в точку (0, 5, 0) за 2 секунды."
+      },
+      {
+        category: "Locomotion",
+        title: "Плавно переместить к объекту",
+        path: "Locomotion / Move To Transform [Duration]",
+        version: "Lite",
+        isDuration: true,
+        desc: "Плавно двигает объект туда, где стоит другой объект-метка (Target), за указанное время.",
+        example: "Платформа плавно плывёт от берега к пустому объекту-метке на другой стороне."
+      },
+      {
+        category: "Locomotion",
+        title: "Плавно повернуть на угол",
+        path: "Locomotion / Rotate [Duration]",
+        version: "Lite",
+        isDuration: true,
+        desc: "Плавно поворачивает объект на заданные углы (Target) за указанное время (Duration).",
+        example: "Дверь плавно поворачивается на 90 градусов и открывается за 1.5 секунды."
+      },
+      {
+        category: "Locomotion",
+        title: "Плавно повернуть как объект",
+        path: "Locomotion / Rotate To Transform [Duration]",
+        version: "Lite",
+        isDuration: true,
+        desc: "Плавно поворачивает объект так же, как повёрнут выбранный объект-метка (Target).",
+        example: "Мост плавно опускается, принимая угол наклона объекта-образца."
+      },
+      {
+        category: "Locomotion",
+        title: "Плавно повернуть лицом к цели",
+        path: "Locomotion / Look At [Duration]",
+        version: "Lite",
+        isDuration: true,
+        desc: "Плавно разворачивает объект лицом в сторону указанной цели (Target) за заданное время.",
+        example: "Статуя медленно поворачивает голову в сторону вошедшего в зал игрока."
+      },
+      {
+        category: "Locomotion",
+        title: "Плавно изменить размер",
+        path: "Locomotion / Scale [Duration]",
+        version: "Lite",
+        isDuration: true,
+        desc: "Плавно увеличивает или уменьшает масштаб объекта до заданного размера (Target) за указанное время.",
+        example: "Воздушный шарик плавно надувается в 2 раза за 1 секунду."
+      },
+      {
+        category: "Locomotion",
+        title: "Плавно изменить размер как у объекта",
+        path: "Locomotion / Scale To Transform [Duration]",
+        version: "Lite",
+        isDuration: true,
+        desc: "Плавно меняет размер объекта так, чтобы он стал такого же размера, как выбранный объект-образец.",
+        example: "Куб плавно вырастает до размеров большого куба-образца."
+      },
+
+      // Transform
+      {
+        category: "Transform",
+        title: "Мгновенно переместить в координаты",
+        path: "Transform / Set Position",
+        version: "Pro",
+        isDuration: false,
+        desc: "Мгновенно телепортирует объект в указанные координаты X, Y, Z.",
+        example: "Игрок упал в яму → мгновенно перенёсся в начальную точку (0, 1, 0)."
+      },
+      {
+        category: "Transform",
+        title: "Мгновенно переместить к объекту",
+        path: "Transform / Set Position To Transform",
+        version: "Pro",
+        isDuration: false,
+        desc: "Мгновенно телепортирует объект в позицию другого объекта (Target).",
+        example: "Игрок зашёл в синий портал → мгновенно появился у оранжевого портала."
+      },
+      {
+        category: "Transform",
+        title: "Случайная позиция в координатах",
+        path: "Transform / Set Random Position",
+        version: "Pro",
+        isDuration: false,
+        desc: "Телепортирует объект в случайную точку между минимальными (Min Value) и максимальными (Max Value) координатами.",
+        example: "После сбора звезда телепортируется в случайное место на карте."
+      },
+      {
+        category: "Transform",
+        title: "Случайная позиция в области",
+        path: "Transform / Set Random Position In Area",
+        version: "Pro",
+        isDuration: false,
+        desc: "Телепортирует объект в случайную точку внутри выбранной зоны «Область» (Area).",
+        example: "Мячик после гола мгновенно появляется в случайной точке игрового поля."
+      },
+      {
+        category: "Transform",
+        title: "Задать поворот",
+        path: "Transform / Set Rotation",
+        version: "Pro",
+        isDuration: false,
+        desc: "Мгновенно поворачивает объект на заданные углы X, Y, Z.",
+        example: "Стрелка компаса мгновенно повернулась на 180 градусов."
+      },
+      {
+        category: "Transform",
+        title: "Задать поворот как у объекта",
+        path: "Transform / Set Rotation To Transform",
+        version: "Pro",
+        isDuration: false,
+        desc: "Мгновенно копирует поворот другого объекта (Target).",
+        example: "Игрок после телепорта смотрит в ту же сторону, куда направлен выход из портала."
+      },
+      {
+        category: "Transform",
+        title: "Повернуть к цели",
+        path: "Transform / Look At",
+        version: "Pro",
+        isDuration: false,
+        desc: "Мгновенно поворачивает объект лицом к выбранной цели (Target).",
+        example: "Враг услышал выстрел и мгновенно развернулся к игроку."
+      },
+      {
+        category: "Transform",
+        title: "Задать размер",
+        path: "Transform / Set Scale",
+        version: "Pro",
+        isDuration: false,
+        desc: "Мгновенно меняет масштаб объекта (Scale) по осям X, Y, Z.",
+        example: "Герой съел гриб и мгновенно стал в 2 раза больше."
+      },
+      {
+        category: "Transform",
+        title: "Задать размер как у объекта",
+        path: "Transform / Set Scale To Transform",
+        version: "Pro",
+        isDuration: false,
+        desc: "Мгновенно делает объект такого же размера, как выбранный объект (Target).",
+        example: "Фигура скопировала размер эталонного блока."
+      },
+      {
+        category: "Transform",
+        title: "Прикрепить к объекту",
+        path: "Transform / Set Parent",
+        version: "Pro",
+        isDuration: false,
+        desc: "Делает выбранный объект дочерним для другого объекта (Parent), чтобы они двигались вместе.",
+        example: "Игрок запрыгнул на движущуюся платформу → прикрепился к ней и едет вместе с ней."
+      },
+      {
+        category: "Transform",
+        title: "Открепить дочерние объекты",
+        path: "Transform / Detach Children",
+        version: "Pro",
+        isDuration: false,
+        desc: "Отсоединяет все вложенные (дочерние) объекты от выбранного объекта.",
+        example: "Платформа доехала до конца, и пассажиры открепились от неё."
+      },
+
+      // Rigidbody
+      {
+        category: "Rigidbody",
+        title: "Толкнуть (Добавить силу)",
+        path: "Rigidbody / Add Force",
+        version: "Pro",
+        isDuration: false,
+        desc: "Прикладывает физическую силу (толчок) к объекту с компонентом Rigidbody в заданном направлении.",
+        example: "Игрок наступил на батут → Add Force вверх (0, 1, 0) с силой 500 подбросил его высоко в небо!"
+      },
+      {
+        category: "Rigidbody",
+        title: "Закрутить (Добавить вращение)",
+        path: "Rigidbody / Add Torque",
+        version: "Pro",
+        isDuration: false,
+        desc: "Прикладывает вращающий момент к физическому объекту с Rigidbody.",
+        example: "Колесо или мяч получили крутящий импульс и покатились."
+      },
+      {
+        category: "Rigidbody",
+        title: "Задать скорость движения",
+        path: "Rigidbody / Set Velocity",
+        version: "Pro",
+        isDuration: false,
+        desc: "Напрямую устанавливает скорость движения физического объекта (Rigidbody).",
+        example: "Ускорительная панель на дороге задаёт машине высокую скорость вперёд."
+      },
+      {
+        category: "Rigidbody",
+        title: "Задать скорость вращения",
+        path: "Rigidbody / Set Angular Velocity",
+        version: "Pro",
+        isDuration: false,
+        desc: "Напрямую устанавливает скорость вращения физического объекта (Rigidbody).",
+        example: "Волчок начинает крутиться с заданной скоростью."
+      },
+      {
+        category: "Rigidbody",
+        title: "Включить / выключить гравитацию",
+        path: "Rigidbody / Set Use Gravity",
+        version: "Pro",
+        isDuration: false,
+        desc: "Включает или отключает падение вниз (Use Gravity) у физического объекта Rigidbody.",
+        example: "Игрок наступил на ловушку → у каменных блоков над головой включилась гравитация, и они упали."
+      },
+      {
+        category: "Rigidbody",
+        title: "Включить / выключить кинематику",
+        path: "Rigidbody / Set Kinematic",
+        version: "Pro",
+        isDuration: false,
+        desc: "Переключает режим Is Kinematic у Rigidbody (в кинематическом режиме на объект не действуют столкновения и гравитация).",
+        example: "После попадания пули статуя отключает Is Kinematic и разваливается по законам физики."
+      },
+
+      // Audio
+      {
+        category: "Audio",
+        title: "Включить звук",
+        path: "Audio / Play Sound",
+        version: "Lite",
+        isDuration: false,
+        desc: "Проигрывает аудиоклип из компонента AudioSource на объекте. Галочка On Shot позволяет накладывать звуки друг на друга.",
+        example: "Подобрал монетку → с галочкой On Shot раздался звонкий звук «Дзынь!»."
+      },
+      {
+        category: "Audio",
+        title: "Остановить звук",
+        path: "Audio / Stop Sound",
+        version: "Lite",
+        isDuration: false,
+        desc: "Останавливает воспроизведение звука в компоненте AudioSource на объекте.",
+        example: "Игрок вышел из опасной зоны → звук тревожной сирены выключился."
+      },
+
+      // Rendering
+      {
+        category: "Rendering",
+        title: "Задать цвет",
+        path: "Rendering / Set Color",
+        version: "Pro",
+        isDuration: false,
+        desc: "Перекрашивает материал объекта (в компоненте Renderer) в выбранный цвет Color.",
+        example: "Игрок нажал на кнопку → лампочка над дверью стала зелёной."
+      },
+      {
+        category: "Rendering",
+        title: "Задать материал",
+        path: "Rendering / Set Material",
+        version: "Pro",
+        isDuration: false,
+        desc: "Меняет материал объекта на новый выбранный материал (Material).",
+        example: "Мост из прозрачного призрачного материала превратился в обычный каменный."
+      },
+      {
+        category: "Rendering",
+        title: "Переключить два материала",
+        path: "Rendering / Change Material",
+        version: "Pro",
+        isDuration: false,
+        desc: "При каждом срабатывании по очереди меняет материал объекта между Material One и Material Two.",
+        example: "Кликаешь по выключателю — лампочка переключается между материалом «Выкл» и «Вкл»."
+      },
+
+      // Animator
+      {
+        category: "Animator",
+        title: "Запустить анимацию",
+        path: "Animator / Play Animation",
+        version: "Pro",
+        isDuration: false,
+        desc: "Сразу запускает состояние анимации в компоненте Animator по её точному имени (Animation Name).",
+        example: "Подошёл к сундуку → проигралась анимация с именем «ChestOpen»."
+      },
+      {
+        category: "Animator",
+        title: "Активировать триггер анимации",
+        path: "Animator / Set Trigger",
+        version: "Pro",
+        isDuration: false,
+        desc: "Нажимает параметр-триггер (Trigger Name) в Animator для плавного перехода между анимациями.",
+        example: "Персонаж получил удар → сработал триггер «Hit» в Animator."
+      },
+
+      // Number
+      {
+        category: "Number",
+        title: "Прибавить число",
+        path: "Number / Add Value",
+        version: "Pro",
+        isDuration: false,
+        desc: "Прибавляет заданное количество (Value) к выбранному компоненту «Число».",
+        example: "Коснулся монетки → прибавилось +1 к счётчику монет."
+      },
+      {
+        category: "Number",
+        title: "Отнять число",
+        path: "Number / Remove Value",
+        version: "Pro",
+        isDuration: false,
+        desc: "Уменьшает значение выбранного компонента «Число» на указанную величину (Value).",
+        example: "Попал в ловушку → отнялось 5 очков."
+      },
+      {
+        category: "Number",
+        title: "Установить число",
+        path: "Number / Set Value",
+        version: "Pro",
+        isDuration: false,
+        desc: "Задаёт точное новое значение (Value) для компонента «Число».",
+        example: "При нажатии «Новая игра» сбрасываем счётчик очков в 0."
+      },
+      {
+        category: "Number",
+        title: "Потратить число (Покупка)",
+        path: "Number / Spend Value",
+        version: "Pro",
+        isDuration: false,
+        desc: "Проверяет, хватает ли значения в компоненте «Число». Если хватает — списывает его и запускает внутреннее событие Succes!",
+        example: "Покупка меча за 10 монет: если монет >= 10, списывается 10 монет и в событии Succes выдаётся меч."
+      },
+
+      // Destructible
+      {
+        category: "Destructible",
+        title: "Нанести урон",
+        path: "Destructible / Apply Damage",
+        version: "Pro",
+        isDuration: false,
+        desc: "Отнимает указанное количество жизней (Damage) у выбранного компонента «Разрушаемый объект».",
+        example: "Нажал на красную кнопку детонатора → у босса отнялось 50 жизней."
+      },
+      {
+        category: "Destructible",
+        title: "Вылечить",
+        path: "Destructible / Apply Heal",
+        version: "Pro",
+        isDuration: false,
+        desc: "Восстанавливает указанное количество жизней (Heal) выбранному компоненту «Разрушаемый объект».",
+        example: "Выпил волшебное зелье из инвентаря → восстановилось +25 HP."
+      },
+
+      // Timer
+      {
+        category: "Timer",
+        title: "Добавить время таймеру",
+        path: "Timer / Add Time",
+        version: "Lite",
+        isDuration: false,
+        desc: "Прибавляет дополнительные секунды (Seconds) к оставшемуся времени выбранного Таймера.",
+        example: "Подобрал синие песочные часы → к таймеру уровня добавилось +10 секунд."
+      },
+      {
+        category: "Timer",
+        title: "Отнять время у таймера",
+        path: "Timer / Remove Time",
+        version: "Lite",
+        isDuration: false,
+        desc: "Уменьшает оставшееся время выбранного Таймера на указанное количество секунд.",
+        example: "Задел красную бомбу → таймер уменьшился на 5 секунд."
+      },
+      {
+        category: "Timer",
+        title: "Управление таймером",
+        path: "Timer / Set Timer State",
+        version: "Lite",
+        isDuration: false,
+        desc: "Позволяет остановить таймер (Stop), поставить на паузу или снять с паузы (Pause), либо запустить заново (Restart).",
+        example: "Дошёл до чекпоинта → таймер перезапустился (Restart)."
+      },
+
+      // Scenes
+      {
+        category: "Scenes",
+        title: "Загрузить сцену (Уровень)",
+        path: "Scenes / Load Scene",
+        version: "Lite",
+        isDuration: false,
+        desc: "Загружает другую сцену игры по её точному названию (Scene Name). Сцена должна быть добавлена в File → Build Settings.",
+        example: "Коснулся портала финиша → загрузился следующий уровень «Level_2»."
+      },
+      {
+        category: "Scenes",
+        title: "Перезапустить текущую сцену",
+        path: "Scenes / Reload Scene",
+        version: "Lite",
+        isDuration: false,
+        desc: "Перезагружает текущий уровень с самого начала.",
+        example: "Игрок упал в пропасть → уровень сразу начался заново."
+      },
+      {
+        category: "Scenes",
+        title: "Выйти из игры",
+        path: "Scenes / Game Quit",
+        version: "Lite",
+        isDuration: false,
+        desc: "Закрывает собранную игру (работает в готовом билде игры).",
+        example: "Нажал кнопку «Выход» в главном меню → игра закрылась."
+      },
+
+      // Time
+      {
+        category: "Time",
+        title: "Задать скорость времени",
+        path: "Time / Set Time Scale",
+        version: "Lite",
+        isDuration: false,
+        desc: "Меняет скорость течения времени в игре (0 — полная пауза, 0.5 — замедление в 2 раза, 1 — обычная скорость).",
+        example: "Включил суперспособность → скорость времени стала 0.3 (эффект замедления)."
+      },
+      {
+        category: "Time",
+        title: "Пауза / Продолжить игру",
+        path: "Time / Toggle Time Scale",
+        version: "Lite",
+        isDuration: false,
+        desc: "Ставит игру на паузу (Off), возвращает обычную скорость (On) или переключает между паузой и игрой (Toggle).",
+        example: "Нажал клавишу Esc → игра встала на паузу, нажал ещё раз — продолжилась."
+      },
+
+      // Mouse
+      {
+        category: "Mouse",
+        title: "Показать / скрыть курсор",
+        path: "Mouse / Toggle Cursor",
+        version: "Lite",
+        isDuration: false,
+        desc: "Показывает стрелку мыши на экране (On) или прячет и фиксирует её в центре экрана (Off).",
+        example: "Открылось меню паузы → курсор появился, чтобы можно было нажать кнопку."
+      },
+
+      // Level
+      {
+        category: "Level",
+        title: "Открыть следующий уровень",
+        path: "Level / Open Level",
+        version: "Pro",
+        isDuration: false,
+        desc: "Сохраняет прогресс игрока и разблокирует указанный номер уровня (Level Number) для компонента «Кнопка уровня».",
+        example: "Игрок дошёл до финиша 1-го уровня → вызываем Open Level (Level Number = 2), и в меню открывается 2-й уровень."
+      },
+
+      // Save
+      {
+        category: "Save",
+        title: "Очистить сохранения",
+        path: "Save / Clear Save",
+        version: "Pro",
+        isDuration: false,
+        desc: "Полностью удаляет все сохранённые данные игры (PlayerPrefs): монеты, очки и открытые уровни.",
+        example: "Нажал кнопку «Сбросить прогресс» в настройках → все монеты и уровни сбросились."
+      },
+
+      // Debug
+      {
+        category: "Debug",
+        title: "Вывести сообщение в консоль",
+        path: "Debug / Log",
+        version: "Pro",
+        isDuration: false,
+        desc: "Пишет выбранный текст в окно Console редактора Unity для проверки, что событие сработало.",
+        example: "Написали «Кнопка нажата!» — проверяем в консоли, срабатывает ли триггер."
+      }
+    ];
+
+    // =========================================================================
+    // ЛОГИКА ИНТЕРФЕЙСА
+    // =========================================================================
+    let currentType = "component"; // "component" | "action"
+    let currentVersion = "all";      // "all" | "Lite" | "Pro"
+    let currentCategory = COMPONENT_CATEGORIES[0].id;
+    let selectedIndex = 0;
+
+    const btnTypeComponent = document.getElementById("btnTypeComponent");
+    const btnTypeAction = document.getElementById("btnTypeAction");
+    const sidebarHeader = document.getElementById("sidebarHeader");
+    const categoryList = document.getElementById("categoryList");
+    const step2Title = document.getElementById("step2Title");
+    const itemsGrid = document.getElementById("itemsGrid");
+    const detailContainer = document.getElementById("detailContainer");
+    const verButtons = document.querySelectorAll(".ver-btn");
+
+    function getCategories() {
+      return currentType === "component" ? COMPONENT_CATEGORIES : ACTION_CATEGORIES;
+    }
+
+    function getAllItems() {
+      return currentType === "component" ? COMPONENTS : ACTIONS;
+    }
+
+    function getFilteredItems() {
+      return getAllItems().filter(item => {
+        const matchCat = item.category === currentCategory;
+        const matchVer = currentVersion === "all" || item.version === currentVersion;
+        return matchCat && matchVer;
+      });
+    }
+
+    function renderSidebar() {
+      const cats = getCategories();
+      const allItems = getAllItems();
+      sidebarHeader.textContent = currentType === "component" ? "Разделы компонентов" : "Разделы действий";
+      categoryList.innerHTML = "";
+
+      cats.forEach(cat => {
+        const count = allItems.filter(i => i.category === cat.id && (currentVersion === "all" || i.version === currentVersion)).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (cat.id === currentCategory ? " active" : "");
+        btn.style.borderLeftColor = cat.color;
+        btn.innerHTML = `<span style="flex:1;">${cat.name}</span><span style="font-size:12px; opacity:0.75;">${count}</span>`;
+
+        btn.addEventListener("click", () => {
+          currentCategory = cat.id;
+          selectedIndex = 0;
+          renderAll();
+        });
+
+        categoryList.appendChild(btn);
+      });
+    }
+
+    function renderItemsGrid() {
+      const items = getFilteredItems();
+      step2Title.textContent = currentType === "component"
+        ? "Шаг 2. Выбери нужный компонент:"
+        : "Шаг 2. Выбери нужное действие:";
+
+      itemsGrid.innerHTML = "";
+
+      if (items.length === 0) {
+        itemsGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">В этой категории нет элементов для выбранной версии (${currentVersion}). Попробуй нажать «Все» выше.</div>`;
+        detailContainer.innerHTML = "";
+        return;
+      }
+
+      if (selectedIndex >= items.length) {
+        selectedIndex = 0;
+      }
+
+      items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "item-select-btn" + (idx === selectedIndex ? " active" : "");
+        btn.style.borderLeftColor = currentType === "component" ? "#559655" : "#4b89cc";
+
+        const subText = currentType === "component" ? item.codeName : item.path;
+        const verClass = item.version === "Lite" ? "lite" : "pro";
+
+        btn.innerHTML = `
+          <div class="item-select-top">
+            <span>${item.title}</span>
+            <span class="ver-tag ${verClass}">${item.version}</span>
+          </div>
+          <div class="item-select-sub">${subText}</div>
+        `;
+
+        btn.addEventListener("click", () => {
+          selectedIndex = idx;
+          renderItemsGrid();
+          renderDetailCard();
+        });
+
+        itemsGrid.appendChild(btn);
+      });
+
+      renderDetailCard();
+    }
+
+    function renderDetailCard() {
+      const items = getFilteredItems();
+      if (items.length === 0) {
+        detailContainer.innerHTML = "";
+        return;
+      }
+
+      const item = items[selectedIndex];
+      const isAction = currentType === "action";
+      const verClass = item.version === "Lite" ? "lite" : "pro";
+      const codeBadge = isAction ? item.path : item.codeName;
+
+      const durationHtml = (isAction && item.isDuration)
+        ? `<div class="detail-duration-note">⏳ <b>Это длительное действие:</b> следующее действие в списке подождёт, пока это движение или поворот полностью закончится.</div>`
+        : "";
+
+      detailContainer.innerHTML = `
+        <div class="step-badge">Шаг 3. Подробная справка и пример</div>
+        <article class="detail-card ${isAction ? "is-action-card" : ""}">
+          <div class="detail-header">
+            <div>
+              <h2 class="detail-title">${item.title}</h2>
+              <div class="detail-meta">
+                <span class="kid-card-unity-name">${codeBadge}</span>
+                <span class="detail-cat-badge">Раздел: ${item.category}</span>
+              </div>
+            </div>
+            <span class="ver-tag ${verClass}" style="font-size: 14px; padding: 5px 12px;">Версия: ${item.version}</span>
+          </div>
+
+          <p class="detail-desc">${item.desc}</p>
+
+          <div class="detail-example-box">
+            <span class="detail-example-title">💡 Пример использования в игре</span>
+            ${item.example}
+          </div>
+
+          ${durationHtml}
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      btnTypeComponent.className = "switch-btn" + (currentType === "component" ? " active-comp" : "");
+      btnTypeAction.className = "switch-btn" + (currentType === "action" ? " active-act" : "");
+      renderSidebar();
+      renderItemsGrid();
+    }
+
+    btnTypeComponent.addEventListener("click", () => {
+      if (currentType === "component") return;
+      currentType = "component";
+      currentCategory = COMPONENT_CATEGORIES[0].id;
+      selectedIndex = 0;
+      renderAll();
+    });
+
+    btnTypeAction.addEventListener("click", () => {
+      if (currentType === "action") return;
+      currentType = "action";
+      currentCategory = ACTION_CATEGORIES[0].id;
+      selectedIndex = 0;
+      renderAll();
+    });
+
+    verButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        verButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentVersion = btn.dataset.ver;
+        selectedIndex = 0;
+        renderAll();
+      });
+    });
+
+    // Первый запуск
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* Верхний тулбар в едином стиле Unity 2017 */
+.unity-toolbar {
+  background: linear-gradient(to bottom, #424242 0%, #313131 100%);
+  border-bottom: 1px solid #191919;
+  padding: 0 16px;
+  min-height: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e6e6e6;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.toolbar-brand img {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Правая часть тулбара (переключатель + вкладки) */
+.toolbar-right {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 16px;
+}
+
+/* Переключатель версий (для 2-го хедера) */
+.package-version-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: auto 0;
+  padding: 2px 6px;
+  background: #262626;
+  border: 1px solid #1b1b1b;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.package-version-label {
+  color: #9e9e9e;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  user-select: none;
+}
+
+.package-version-switch {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.package-version-btn {
+  min-width: 38px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #b5b5b5;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.package-version-btn:hover {
+  background: #383838;
+  color: #ffffff;
+}
+
+/* Активная кнопка Lite (зелёный акцент как на главной) */
+.package-version-btn.active[data-version="lite"],
+.package-version-btn.active {
+  background: linear-gradient(to bottom, #4b8f56 0%, #376e40 100%);
+  border-color: #1b1b1b;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Активная кнопка Pro (синий акцент как на главной) */
+.package-version-btn.active[data-version="pro"] {
+  background: linear-gradient(to bottom, #4577b8 0%, #31598f 100%);
+  border-color: #1b1b1b;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Вкладки окон Unity 2017 */
+.toolbar-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding-top: 6px;
+}
+
+.unity-tab {
+  background: #2b2b2b;
+  border: 1px solid #1c1c1c;
+  border-bottom: none;
+  color: #a8a8a8;
+  text-decoration: none;
+  padding: 5px 14px;
+  border-radius: 4px 4px 0 0;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  transition: background 0.12s, color 0.12s;
+}
+
+.unity-tab:hover {
+  color: #ffffff;
+  background: #353535;
+}
+
+.unity-tab.active {
+  background: #383838;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Адаптив для узких экранов */
+@media (max-width: 650px) {
+  .unity-toolbar {
+    flex-wrap: wrap;
+    padding-top: 8px;
+    gap: 8px;
+  }
+  .toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
